@@ -27,10 +27,12 @@ class AdminController extends Controller
     public function departments_add() {
         $ict = User::get_ict_users();
 
-        echo $ict;
-        return;
+        return view('admin.departments_add', compact('ict'));
+    }
 
-        return view('admin.departments_add');
+    public function departments_store(Request $request) {
+        $department = $request->only('department_name', 'department_code', 'department_head');
+        return json_encode($department);
     }
 
     public function tasks() {

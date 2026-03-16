@@ -22,7 +22,7 @@ Route::middleware('auth')->group(function() {
 
     Route::get('/departments', [AdminController::class, 'departments'])->name('admin_departments');
     Route::get('/departments_add', [AdminController::class, 'departments_add'])->name('departments_add');
-    Route::get('/departments_store', [AdminController::class, 'departments_store'])->name('departments_store');
+    Route::post('/departments_store', [AdminController::class, 'departments_store'])->name('departments_store');
     
     Route::get('/tasks', [AdminController::class, 'tasks'])->name('admin_tasks');
 });
